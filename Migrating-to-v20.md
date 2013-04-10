@@ -26,3 +26,8 @@ No API changes.
 ### jsgc.cpp
 
 https://github.com/ricardoquesada/Spidermonkey/pull/15/files
+
+
+### jspubtd.h
+
+https://github.com/ricardoquesada/Spidermonkey/commit/8d74c24bfeb8de09b8526bf601fa183507760493
