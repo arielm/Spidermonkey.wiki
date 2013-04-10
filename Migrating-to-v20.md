@@ -1,0 +1,21 @@
+Changes needed to migrate to SpiderMonkey v20
+
+No API changes.
+
+Patched files:
+
+- methodjit/Logging.h
+
+```c
+// Needed to comment these lines out, otherwise it will try to use JS_METHODJIT_SPEW on debug builds.
+//#if defined(DEBUG) && !defined(JS_METHODJIT_SPEW)
+//# define JS_METHODJIT_SPEW
+//#endif
+```
+
+- vm/NumericConversions.h
+
+```c
+// Adds !defined(__clang__)
+#if defined (__arm__) && defined (__GNUC__) && !defined(__clang__)
+```
