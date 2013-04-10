@@ -4,7 +4,7 @@ No API changes.
 
 Patched files:
 
-- methodjit/Logging.h
+### methodjit/Logging.h
 
 ```c
 // Needed to comment these lines out, otherwise it will try to use JS_METHODJIT_SPEW on debug builds.
@@ -13,7 +13,7 @@ Patched files:
 //#endif
 ```
 
-- vm/NumericConversions.h
+### vm/NumericConversions.h
 
 ```c
 // Adds !defined(__clang__)
