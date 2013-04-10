@@ -19,3 +19,7 @@ Patched files:
 // Adds !defined(__clang__)
 #if defined (__arm__) && defined (__GNUC__) && !defined(__clang__)
 ```
+
+### jsgc.cpp
+
+https://github.com/ricardoquesada/Spidermonkey/pull/15/files
