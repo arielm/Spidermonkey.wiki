@@ -1,8 +1,11 @@
 Changes needed to migrate to SpiderMonkey v20
 
+## API Changes
+
 No API changes.
 
-Patched files:
+
+## Patched files
 
 ### methodjit/Logging.h
 
