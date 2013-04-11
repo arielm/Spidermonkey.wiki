@@ -25,12 +25,14 @@ No API changes.
 
 ### jsgc.cpp
 
+Removes assertion (backport from SpiderMonkey 21?). Needed for the debugger
 https://github.com/ricardoquesada/Spidermonkey/pull/15/files
 
 ### jspubtd.h
 
+Disabled "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 https://github.com/ricardoquesada/Spidermonkey/commit/8d74c24bfeb8de09b8526bf601fa183507760493
 
 ### Makefile.in
-
+Disables YARR_JIT on iOS devices
 https://github.com/ricardoquesada/Spidermonkey/commit/5c46d062205f5531b7587c6c7e919418a09f6b49
