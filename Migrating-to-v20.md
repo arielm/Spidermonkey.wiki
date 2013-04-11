@@ -30,7 +30,7 @@ https://github.com/ricardoquesada/Spidermonkey/pull/15/files
 
 ### jspubtd.h
 
-Disabled "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
+Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 https://github.com/ricardoquesada/Spidermonkey/commit/8d74c24bfeb8de09b8526bf601fa183507760493
 
 ### Makefile.in
