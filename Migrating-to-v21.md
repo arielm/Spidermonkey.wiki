@@ -9,23 +9,29 @@ Changes needed to migrate to SpiderMonkey v20
 ### build-*
 Adds build-ios, build-osx, build-android and build-win32 scripts
 
-### configure.in, aclocal.m4, iOS.m4
+### configure.in, configure, aclocal.m4, ios.m4
 Adds iOS options
+- configure.in: https://github.com/ricardoquesada/Spidermonkey/commit/1c0b44d570647b5070294d515c4995d937c60a1b
+- configure: https://github.com/ricardoquesada/Spidermonkey/commit/4666fae3bf343e6e9da0c2b6b209479e1cf80adc
+- aclocal.m4: https://github.com/ricardoquesada/Spidermonkey/commit/be62eac24b90a1c09667bcfe6260114f74a21dec
+- ios.m4: https://github.com/ricardoquesada/Spidermonkey/commit/03233979ad5eb9be600bebefe1a9a602aa4debca
 
 ### Android.mk
 Needed to compile Android
+- Android.mk: https://github.com/ricardoquesada/Spidermonkey/commit/047d305ceddc22938dbe446826fc8cbd869c6a31
 
 ### methodjit/Logging.h
+Disables JIT on debug.
+- Logging.h: https://github.com/ricardoquesada/Spidermonkey/commit/192e0aeab7569903acc0dadc711298c20c7be5d9
 
 ### vm/NumericConversions.h
-
-### jsgc.cpp
+Disables ARM assembly optimizations when using clang
+- NumericConversions.h: https://github.com/ricardoquesada/Spidermonkey/commit/1bc3bc2baf4d47a5a351f8139526ee01b05ee06a
 
 ### jspubtd.h
-
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
-https://github.com/ricardoquesada/Spidermonkey/commit/8d74c24bfeb8de09b8526bf601fa183507760493
+- jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/2adedb08e1ed6208e2ca2f6508cb9e147d9ef47e
 
 ### Makefile.in
 Disables YARR_JIT on iOS devices
-https://github.com/ricardoquesada/Spidermonkey/commit/5c46d062205f5531b7587c6c7e919418a09f6b49
+- Makefile.in: https://github.com/ricardoquesada/Spidermonkey/commit/85ff3aeda795c94464cffbe9beaca147a64262d2
