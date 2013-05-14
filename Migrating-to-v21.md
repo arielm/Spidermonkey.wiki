@@ -1,8 +1,9 @@
-Changes needed to migrate to SpiderMonkey v20
+Changes needed to migrate to SpiderMonkey v21
 
 ## API Changes
 
-`JSGCRootType` is no longer present. No impact so far in the code.
+- No API changes.
+- But `JSGCRootType` is no longer present. No impact so far in the code, or API
 
 ## Patched files
 
