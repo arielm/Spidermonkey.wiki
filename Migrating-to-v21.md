@@ -9,6 +9,8 @@ Changes needed to migrate to SpiderMonkey v20
 ### build-*
 Adds build-ios, build-osx, build-android and build-win32 scripts
 
+- Build scripts: https://github.com/ricardoquesada/Spidermonkey/commit/c65119eb3c7deab33acfa53408f00434ac597529
+
 ### configure.in, configure, aclocal.m4, ios.m4
 Adds iOS options
 - configure.in: https://github.com/ricardoquesada/Spidermonkey/commit/1c0b44d570647b5070294d515c4995d937c60a1b
