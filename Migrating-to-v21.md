@@ -5,6 +5,16 @@ Changes needed to migrate to SpiderMonkey v21
 - No API changes.
 - But `JSGCRootType` is no longer present. No impact so far in the code, or API
 
+## Other Changes
+
+### Builder
+SpiderMonkey uses the Firefox building system, so it was needed to add the following directories in order to make it compile correctly:
+ - /build
+ - /config
+ - /python
+ - /testing
+
+
 ## Patched files
 
 ### build-*
