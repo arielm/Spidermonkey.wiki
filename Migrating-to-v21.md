@@ -44,6 +44,7 @@ Disables ARM assembly optimizations when using clang
 ### vm/SPSProfiler.cpp
 Includes inlines. Needed for i386 Simulator. Otherwise it won't link.
 - https://github.com/ricardoquesada/Spidermonkey/commit/bacf985ab11ffd0f90ad07606b3e6b00a32d8ab2
+
 ### jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 - jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/2adedb08e1ed6208e2ca2f6508cb9e147d9ef47e
