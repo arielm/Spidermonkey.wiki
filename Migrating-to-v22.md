@@ -34,11 +34,6 @@ Disables JIT on debug.
 Disables ARM assembly optimizations when using clang
 - NumericConversions.h: https://github.com/ricardoquesada/Spidermonkey/commit/3e5601c08cf73a878f7d935eae292dca93088d99
 
-### vm/SPSProfiler.cpp
-XXX MISSING XXX
-Includes inlines. Needed for i386 Simulator. Otherwise it won't link.
-- https://github.com/ricardoquesada/Spidermonkey/commit/bacf985ab11ffd0f90ad07606b3e6b00a32d8ab2
-
 ### jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 - jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/3e5601c08cf73a878f7d935eae292dca93088d99
