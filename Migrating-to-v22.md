@@ -4,6 +4,10 @@ Changes needed to migrate to SpiderMonkey v22
 
 - No API changes.
 
+## Misc Changes
+
+`configure` includes the `--disable-yarr-jit` option. No longer needed in iOS.m4
+
 ## Patched files
 
 ### build-*
@@ -38,8 +42,3 @@ Includes inlines. Needed for i386 Simulator. Otherwise it won't link.
 ### jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 - jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/3e5601c08cf73a878f7d935eae292dca93088d99
-
-### Makefile.in
-XXX MISSING XXX
-Disables YARR_JIT on iOS devices
-- Makefile.in: https://github.com/ricardoquesada/Spidermonkey/commit/85ff3aeda795c94464cffbe9beaca147a64262d2
