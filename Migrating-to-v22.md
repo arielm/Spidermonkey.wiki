@@ -37,3 +37,7 @@ Disables ARM assembly optimizations when using clang
 ### jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 - jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/3e5601c08cf73a878f7d935eae292dca93088d99
+
+### AsmJS.h
+Empty implementation of AsmJSMachExceptionHandler for iOS
+- AsmJS.h: https://github.com/ricardoquesada/Spidermonkey/commit/b12459763fa499604e6de51b0fc78bb5ef535af3
