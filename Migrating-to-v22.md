@@ -15,6 +15,9 @@ Adds build-ios, build-osx, build-android and build-win32 scripts
 
 - Build scripts: https://github.com/ricardoquesada/Spidermonkey/commit/0b50c307fdf16ea2e9588ca01fe51c152acaa77a
 
+### intl/icu/source/common/unicode 
+Adds 'intl/icu/source/common/unicode' folder since it's needed in v22. You could refer to js/src/buildin/Intl.cpp. The SDK of iOS contains 'unicode/utypes.h', however, other platforms don't include it. https://github.com/ricardoquesada/Spidermonkey/commit/281a090bfbd89b60ca397f7df0f453ad802e548d
+
 ### configure.in, configure, aclocal.m4, ios.m4
 Adds iOS options
 - configure.in: https://github.com/ricardoquesada/Spidermonkey/commit/3e5601c08cf73a878f7d935eae292dca93088d99
