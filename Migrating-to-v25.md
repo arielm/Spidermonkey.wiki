@@ -45,44 +45,33 @@ JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
 ### build-*
 Adds build-ios, build-osx, build-android and build-win32 scripts
 
-- Build scripts: https://github.com/ricardoquesada/Spidermonkey/commit/0b50c307fdf16ea2e9588ca01fe51c152acaa77a
+- Build scripts: https://github.com/ricardoquesada/Spidermonkey/commit/5db23ae289282ba06371e7108a8a4791074c7045
 
 ### configure.in, configure, aclocal.m4, ios.m4
 Adds iOS options
-- configure.in, aclocal.m4, ios.m4: https://github.com/ricardoquesada/Spidermonkey/commit/efb51d712edd721a07bb9d36a83837659849fe83
+- configure.in, aclocal.m4, ios.m4: https://github.com/ricardoquesada/Spidermonkey/commit/2659a53f386b387bca6e56ba61606fbf3c81bb82
 
 - configure
-https://github.com/ricardoquesada/Spidermonkey/commit/b413890073ae520c5104966d444f3367596e992c
+https://github.com/ricardoquesada/Spidermonkey/commit/4823e237abead7ff83d6af4d29393c814c2131ff
 
 ### Android.mk
 Needed to compile Android
 - Android.mk: https://github.com/ricardoquesada/Spidermonkey/commit/047d305ceddc22938dbe446826fc8cbd869c6a31
 
-### methodjit/Logging.h (Not longer needed from v23)
-Disables JIT on debug.
-- Logging.h
-```
-// old
-#if defined(DEBUG) && !defined(JS_METHODJIT_SPEW)
-#define JS_METHODJIT_SPEW
-#endif
+### Disables LLVM PR8927 check
+- https://github.com/ricardoquesada/Spidermonkey/commit/682eb9ef92646c749bf3ae652cdfcadf30c4987e
 
-// new
-#ifdef JS_METHODJIT_SPEW
-```
+### Backport 911893 bug fix
+https://github.com/ricardoquesada/Spidermonkey/commit/0e492ed44a628df4688d642b06244807b159eaec
+
+### Patches for vm/Runtime.h
+https://github.com/ricardoquesada/Spidermonkey/commit/729cde6171ad84c7679b28f29ed4d2957e215e2f
+https://github.com/ricardoquesada/Spidermonkey/commit/33a2f81c7f3ab35cce10435063161b84890b663c
 
 ### vm/NumericConversions.h
 Disables ARM assembly optimizations when using clang
-- NumericConversions.h: https://github.com/ricardoquesada/Spidermonkey/commit/efb51d712edd721a07bb9d36a83837659849fe83
+- NumericConversions.h: https://github.com/ricardoquesada/Spidermonkey/commit/b31d6a15d3cc15e504504d6e34f667a6fea75175
 
-### jspubtd.h
+### Forces JS_NO_JSVAL_JSID_STRUCT_TYPES in jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
-- jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/efb51d712edd721a07bb9d36a83837659849fe83
-
-### AsmJS.h
-Empty implementation of AsmJSMachExceptionHandler for iOS
-- AsmJS.h: https://github.com/ricardoquesada/Spidermonkey/commit/b3585af3650f22600e2b89a23136a7105b2496c9
-
-### Disabling init-api since that wasn't supported on Android and iOS.
-The icu library will is too large to be included in spidermonkey. For instance, on win32, the size of the dynamic library 'mozjs.dll' will grow to 12M while 3M in v22.
-https://github.com/ricardoquesada/Spidermonkey/commit/5b9356315a9bffbf3faa4a5e87664b6e0909c6ff
+- jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/0316846baedce757f5c4f54d8930ee24aa1ffdfd
