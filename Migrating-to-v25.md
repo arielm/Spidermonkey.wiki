@@ -1,19 +1,44 @@
-Changes needed to migrate to SpiderMonkey v23
+Changes needed to migrate to SpiderMonkey v25 from v23
 
 ## API Changes
 
-- The definition of 'del' property has been changed.
+### JS_Init
+`JS_Init()` needs to be called at the very beginning.
+
+### JS_SetProperty
+
+`JS_SetProperty` no longer works with `jsval` objects. Instead now receives `JS::RootedValue` objects.
+
+```c++
+// Old Way
+jsval someJSval = OBJECT_TO_JSVAL(someObject);
+JS_SetProperty(cx, object, "cp", &someJSval);
+
+// New Way
+JS::RootedValue someJSval(_cx);
+someJSval = OBJECT_TO_JSVAL(someObject);
+JS_SetProperty(cx, object, "cp", someJSval);
+```
+
+### JS_NewGlobalObject
+
+```c++
+// Old Way
+JS_NewGlobalObject(cx, &global_class, NULL);
+
+// New Way
+JS_NewGlobalObject(cx, &global_class, NULL, JS::DontFireOnNewGlobalHook /* or JS::FireOnNewGlobalHook */);
+```
+
+### JS_SetVersion
 
 ```
-// old
-JSPropertyOp        delProperty;
-// new
-JSDeletePropertyOp  delProperty;
+// Old Way
+JS_SetVersion(_cx, JSVERSION_LATEST);
+
+// New Way
+JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
 ```
-
-## Misc Changes
-
-`configure` includes the `--disable-yarr-jit` option. No longer needed in iOS.m4
 
 ## Patched files
 
