@@ -83,3 +83,6 @@ Disables ARM assembly optimizations when using clang
 ### Forces JS_NO_JSVAL_JSID_STRUCT_TYPES in jspubtd.h
 Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and RELEASE builds
 - jspubtd.h: https://github.com/ricardoquesada/Spidermonkey/commit/0316846baedce757f5c4f54d8930ee24aa1ffdfd
+
+### js::IsInRequest available in RELEASE mode
+https://github.com/ricardoquesada/Spidermonkey/commit/333f7ffd9674b9c114a0724f97a8567cc7c4eb07
