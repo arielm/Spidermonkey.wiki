@@ -86,3 +86,6 @@ Disables "DEBUG" class id in order to have ABI compatibility between DEBUG and R
 
 ### js::IsInRequest available in RELEASE mode
 https://github.com/ricardoquesada/Spidermonkey/commit/333f7ffd9674b9c114a0724f97a8567cc7c4eb07
+
+### arm64 bit support
+https://github.com/ricardoquesada/Spidermonkey/commit/35f74c893133cd674a425e2ebbd204ee63c64824
