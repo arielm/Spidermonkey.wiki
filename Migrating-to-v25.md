@@ -56,7 +56,7 @@ Although it is not up to date as `JS_GetGlobalForCompartmentOrNull` has replaced
 
 ### JS_SetVersion
 
-```
+```c++
 // Old Way
 JS_SetVersion(_cx, JSVERSION_LATEST);
 
@@ -64,6 +64,43 @@ JS_SetVersion(_cx, JSVERSION_LATEST);
 #include "jsfriendapi.h"
 ...
 JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
+```
+
+### JSClass
+
+```c++
+// Old Way
+    clazz =
+    {
+        getClassName().c_str(),
+        JSCLASS_HAS_PRIVATE,
+        JS_PropertyStub,
+        JS_PropertyStub,
+        JS_PropertyStub,
+        JS_StrictPropertyStub,
+        JS_EnumerateStub,
+        JS_ResolveStub,
+        JS_ConvertStub,
+        NULL,
+        JSCLASS_NO_OPTIONAL_MEMBERS
+    };
+
+// New Way: JS_DeletePropertyStub instead of JS_PropertyStub because the 4th member is a JS_DeletePropertyOp
+    clazz =
+    {
+        getClassName().c_str(),
+        JSCLASS_HAS_PRIVATE,
+        JS_PropertyStub,
+        JS_DeletePropertyStub,
+        JS_PropertyStub,
+        JS_StrictPropertyStub,
+        JS_EnumerateStub,
+        JS_ResolveStub,
+        JS_ConvertStub,
+        NULL,
+        JSCLASS_NO_OPTIONAL_MEMBERS
+    };
+
 ```
 
 ## Patched files
