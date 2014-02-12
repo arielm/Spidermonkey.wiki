@@ -11,6 +11,9 @@ SpiderMonkey uses `static_assert` in some header files. So projects that use Spi
 ### JS_Init
 `JS_Init()` needs to be called at the very beginning.
 
+Also, it is strongly recommended, in your JS setup function, to take inspiration from the example code in 
+[js/src/gdb/gdb-tests.cpp](https://github.com/ricardoquesada/Spidermonkey/blob/master/js/src/gdb/gdb-tests.cpp)
+
 ### JS_SetProperty / JS_GetProperty
 
 `JS_SetProperty` and `JS_GetProperty` no longer work with `jsval` objects. Instead now receives `JS::RootedValue` objects.
@@ -63,9 +66,14 @@ JS_SetVersion(_cx, JSVERSION_LATEST);
 // New Way
 #include "jsfriendapi.h"
 ...
-JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
+JSCompartment *compartment = js::GetContextCompartment(cx);
+if(compartment != NULL)
+    JS_SetVersionForCompartment(compartment, JSVERSION_LATEST);
+else
+    // well, don't know what to do here...
 ```
 
+Also, it must be called from within a 
 ### JSClass
 
 ```c++
