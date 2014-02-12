@@ -103,6 +103,19 @@ JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
 
 ```
 
+### JS::CallArgs
+
+```c++
+// Old Way
+    JS::CallArgs args = JS::CallArgsFromVp(argc, vp);
+    JS::Value& val = args[0];
+
+// New way
+    JS::CallArgs args = JS::CallArgsFromVp(argc, vp);
+    JS::MutableHandleValue mhval = args[0];
+    const JS::Value& cval = args[0].get();
+    JS::Value& val = *args[0].address();
+```
 ## Patched files
 
 ### build-*
