@@ -2,8 +2,19 @@ Changes needed to migrate to SpiderMonkey v21
 
 ## API Changes
 
-- No API changes.
-- But `JSGCRootType` is no longer present. No impact so far in the code, or API
+### JS_EncodeStringToBuffer
+
+```c++
+// Old Way
+JS_EncodeStringToBuffer(jstr, s, len);
+
+// New Way
+JS_EncodeStringToBuffer(cx, jstr, s, len);
+```
+
+### JSGCRootType
+
+`JSGCRootType` is no longer present. No impact so far in the code, or API
 
 ## Other Changes
 
