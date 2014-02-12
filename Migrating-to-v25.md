@@ -38,6 +38,20 @@ JS_NewGlobalObject(cx, &global_class, NULL);
 JS_NewGlobalObject(cx, &global_class, NULL, JS::DontFireOnNewGlobalHook /* or JS::FireOnNewGlobalHook */);
 ```
 
+### JS_GetGlobalObject
+
+```c++
+// Old Way
+JS_GetGlobalObject(cx);
+
+// New Way
+JS_GetGlobalForScopeChain(cx);
+//or
+JS_GetGlobalForObject(cx, jsobject_ptr); // if you have a current object
+
+```
+For more explanations see this page: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/JSAPI_reference/JS_GetGlobalObject
+
 ### JS_SetVersion
 
 ```
@@ -45,6 +59,8 @@ JS_NewGlobalObject(cx, &global_class, NULL, JS::DontFireOnNewGlobalHook /* or JS
 JS_SetVersion(_cx, JSVERSION_LATEST);
 
 // New Way
+#include "jsfriendapi.h"
+...
 JS_SetVersionForCompartment(js::GetContextCompartment(_cx), JSVERSION_LATEST);
 ```
 
