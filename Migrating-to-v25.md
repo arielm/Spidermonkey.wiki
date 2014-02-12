@@ -50,7 +50,9 @@ JS_GetGlobalForCompartmentOrNull(cx, js::GetContextCompartment(cx));
 JS_GetGlobalForObject(cx, jsobject_ptr); // if you have a current object
 
 ```
-For more explanations see this page: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/JSAPI_reference/JS_GetGlobalObject
+For more explanations see this [page: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/JSAPI_reference/JS_GetGlobalObject
+
+Although it is not up to date as `JS_GetGlobalForCompartmentOrNull` has replaced `JS_GetGlobalForScopeChain`...
 
 ### JS_SetVersion
 
