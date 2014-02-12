@@ -45,7 +45,7 @@ JS_NewGlobalObject(cx, &global_class, NULL, JS::DontFireOnNewGlobalHook /* or JS
 JS_GetGlobalObject(cx);
 
 // New Way
-JS_GetGlobalForScopeChain(cx);
+JS_GetGlobalForCompartmentOrNull(cx, js::GetContextCompartment(cx));
 //or
 JS_GetGlobalForObject(cx, jsobject_ptr); // if you have a current object
 
